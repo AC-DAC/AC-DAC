@@ -211,6 +211,14 @@ Updates: `pihole -up` can't be version-pinned, so a daily systemd timer logs ver
  
 ---
  
+### [repo-baseline — Shared Repo Tooling](https://github.com/AC-DAC/repo-baseline)
+
+One source of truth for git hooks, dependency updates and CI across 20 repositories. Every repo pulls its hooks (gitleaks, private-terms and secret-file checks, a full-history scan before push) from here through lefthook remotes, so a fix lands everywhere at once. A shared Renovate preset drives self-hosted Renovate: weekly PRs, minor and patch updates merged automatically once CI passes, majors reviewed by hand, and per-repo opt-outs where CI can't vouch for an update. CI starters, a PR template that records what was and wasn't verified, and a script that creates or retrofits a repo onto the baseline in one command.
+
+`Lefthook` `gitleaks` `Renovate` `GitHub Actions` `Bash`
+
+---
+
 ### [Aersia VIPVGM Player — Self-Hosted Fork](https://github.com/AC-DAC/aersia-vip-player-self-hosted-fork)
 Self-hosted video game music player running on a Raspberry Pi 4B. Forked and significantly extended from an upstream HTML5 player: migrated playlist parsing from XML to JSON (vipvgm.net API), added sequential playback mode, Source playlist with CDN fallback logic, and Omni playlist (client-side merge of VIP, Mellow, and Exiled sorted A-Z). Full localStorage persistence across sessions with sequential position restoration fix.
  
@@ -262,7 +270,7 @@ React Native · Expo · React · Kotlin · JavaScript · Node.js · Ink · Pytho
 Whisper · whisper.cpp · Qwen3-TTS · MLX · Gemma 4 · Ollama · Silero VAD · MMS · SpeechBrain ECAPA · UTMOS · PyTorch (MPS) · Cloudflare Workers AI
  
 **Tools**
-Git · Jest · pytest · ESLint · Lefthook · EAS Build · PHPCS · Composer · gitleaks · ffmpeg · VS Code
+Git · Jest · pytest · ESLint · Lefthook · Renovate · Dependabot · EAS Build · PHPCS · Composer · gitleaks · ffmpeg · VS Code
  
 ---
  
