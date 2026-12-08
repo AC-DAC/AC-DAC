@@ -131,7 +131,7 @@ Key implementation decisions:
 ### [FitForge](https://github.com/AC-DAC/FitForge-Public)
 Privacy-first workout tracking app for Android. No ads, no account required, all data stored on-device. Features custom workout creation, guided session mode, stats and insights, reminders, and QR code workout sharing. Built in React Native / Expo with a custom Material Design-inspired design system. Currently in closed testing on the Google Play Store.
  
-CI/CD pipeline: GitHub Actions `test → build → submit` on version tag push. Jest unit test suite. EAS Build produces AAB artifact; EAS Submit delivers to Play Store internal track via Google Service Account (least-privilege permissions). Actions pinned to immutable commit SHAs with `permissions: contents: read` at workflow level. Lefthook + gitleaks for pre-commit secret scanning.
+CI/CD pipeline: every pull request runs Jest and an Expo bundle check; GitHub Actions `test → build → submit` on version tag push. EAS Build produces AAB artifact; EAS Submit delivers to Play Store internal track via Google Service Account (least-privilege permissions). Actions pinned to immutable commit SHAs with `permissions: contents: read` at workflow level. Lefthook + gitleaks for secret scanning on every commit and across history before every push.
 
 Security audit workflow, separate from the release pipeline (every PR, weekly, on demand): `npm audit` fails on any high/critical advisory not in an allowlist, and each allowlist entry records why it's tolerable and a review-by date. Where a patched release exists, the transitive dependency is pinned via `overrides` instead — a new third-party advisory flags a PR rather than blocking a tagged release.
  
@@ -180,7 +180,7 @@ Key implementation decisions: OMV rejected to avoid conflicts with existing Pi s
  
 Monitoring stack: Node Exporter, Grafana Alloy, and Prometheus + Loki + Grafana (Docker Compose) on the Pi, with data on the array. It moved off a separate laptop host after sleep gaps caused false alerts; the shared failure domain is covered by external checks from a phone (Pi reachability, and Grafana health through Cloudflare Access that admits only the enrolled device). Custom textfile collector metric for backup job success (`backup_last_success`); array health from Node Exporter's native mdadm metrics. Centralised log aggregation via Alloy → Loki — UFW blocks, SSH failures, sudo events and kernel disk errors queryable in Grafana. Alert rules, provisioned from git, email on array degradation, USB/disk link errors (early warning before a disk is dropped), failed or stale backups (per job), host unreachable, high CPU and SSH brute force — each repeating at most daily. Monthly mdadm scrub checks both mirrors.
 
-Update management: container images pinned to exact versions, with self-hosted Renovate on GitHub Actions (private GitHub App, 7-day release age) opening a PR for each new version. FileBrowser Quantum updates run through an Ansible playbook that backs up the binary and database, health-checks, and rolls back automatically on failure. Live app data sits on the array, not the SD card; the Pi's config, the app databases and the observability data are backed up to the NAS nightly, and every backup has passed a restore drill. A Loki alert on failed certbot renewals was added after renewals were found to have failed silently for a month (revoked API token).
+Update management: container images pinned to exact versions, with self-hosted Renovate on GitHub Actions (private GitHub App, 7-day release age) covering this and my other repos from one shared preset: weekly PRs, minor and patch updates merged automatically once CI passes, majors reviewed by hand. Here, where a merge is a deploy, every update waits for review. FileBrowser Quantum updates run through an Ansible playbook that backs up the binary and database, health-checks, and rolls back automatically on failure. Live app data sits on the array, not the SD card; the Pi's config, the app databases and the observability data are backed up to the NAS nightly, and every backup has passed a restore drill. A Loki alert on failed certbot renewals was added after renewals were found to have failed silently for a month (revoked API token).
  
 External access via Cloudflare Tunnel — replaces port forwarding after ISP change blocked inbound ports on residential plan. Pi IP fixed via a DHCP reservation on the router.
  
@@ -227,7 +227,7 @@ Native Android companion app to the self-hosted web player, built as a fork of [
  
 Extended from upstream to achieve full playlist parity with the web player: XML/XSPF roster support for WAP and CPP playlists, Source playlist with source-file filtering, and Omni (concurrent fetch of all six playlists, merged and sorted A-Z). Per-playlist position memory with atomic snapshot persistence, shuffle state persistence, and Bluetooth auto-launch notification support.
  
-CI/CD pipeline: GitHub Actions `assembleDebug` on version tag push, APK attached to GitHub Release. Actions pinned to immutable commit SHAs. Licensed AGPLv3.
+CI/CD pipeline: build and unit tests on every pull request; GitHub Actions `assembleDebug` on version tag push, APK attached to GitHub Release. Actions pinned to immutable commit SHAs. Licensed AGPLv3.
  
 <table>
   <tr>
