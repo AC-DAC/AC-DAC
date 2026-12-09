@@ -1,7 +1,7 @@
 # Hey, I'm Alex 👋
 My background is in IT/Multimedia with over 15 years of experience across design, digital production, web and software development. I build and maintain self-hosted infrastructure, automate deployment pipelines, and apply systems thinking from a production background to the infrastructure layer.
  
-I started in graphic design where details matter because someone experiences them. Then spent nearly a decade as a Digital Producer, translating between human experience and technical execution. The infrastructure work is the same translation problem, just further down the stack.
+I started in graphic design where details matter because someone experiences them. Then spent over a decade as a Digital Producer, translating between human experience and technical execution. The infrastructure work is the same translation problem, just further down the stack.
  
         ┌─────────────────────────────┐
         │         ABSTRACTION         │
@@ -213,7 +213,7 @@ Updates: `pihole -up` can't be version-pinned, so a daily systemd timer logs ver
  
 ### [repo-baseline — Shared Repo Tooling](https://github.com/AC-DAC/repo-baseline)
 
-One source of truth for git hooks, dependency updates and CI across 22 repositories. Every repo pulls its hooks (gitleaks, private-terms and secret-file checks, a full-history scan before push) from here through lefthook remotes, so a fix lands everywhere at once. A shared Renovate preset drives self-hosted Renovate: weekly PRs, minor and patch updates merged automatically once CI passes, majors reviewed by hand, and per-repo opt-outs where CI can't vouch for an update. Private repos, which get no GitHub secret scanning on a personal account, also run gitleaks in CI on every push and PR; public repos rely on GitHub's secret scanning and push protection, and one default security policy covers every repo. CI starters, a PR template that records what was and wasn't verified, and a script that creates or retrofits a repo onto the baseline in one command.
+One source of truth for git hooks, dependency updates and CI across 21 repositories. Every repo pulls its hooks (gitleaks, private-terms and secret-file checks, a full-history scan before push) from here through lefthook remotes, so a fix lands everywhere at once. A shared Renovate preset drives self-hosted Renovate: weekly PRs, minor and patch updates merged automatically once CI passes, majors reviewed by hand, and per-repo opt-outs where CI can't vouch for an update. Private repos, which get no GitHub secret scanning on a personal account, also run gitleaks in CI on every push and PR; public repos rely on GitHub's secret scanning and push protection, and one default security policy covers every repo. CI starters, a PR template that records what was and wasn't verified, and a script that creates or retrofits a repo onto the baseline in one command.
 
 `Lefthook` `gitleaks` `Renovate` `GitHub Actions` `Bash`
 
@@ -275,7 +275,7 @@ Git · Jest · pytest · ESLint · Lefthook · Renovate · Dependabot · EAS Bui
 ---
  
 ## Background
-Nearly 10 years as a Digital Producer — at Elites Wave from 2016, then Ironbark Marketing since 2019 — spanning UI/UX design, front-end development, WordPress plugin development, and multimedia production. That background shapes how I approach infrastructure: documentation, system design, and the gap between what developers build and what operations teams maintain.
+Over 10 years as a Digital Producer — at Elites Wave from 2016, then Ironbark Marketing since 2019 — spanning UI/UX design, front-end development, WordPress plugin development, and multimedia production. That background shapes how I approach infrastructure: documentation, system design, and the gap between what developers build and what operations teams maintain.
  
 ---
  
