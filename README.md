@@ -68,7 +68,7 @@ The core problem: every common translation app stops transcribing on silence. Na
 │  calls; Workers AI on the phone) │
 │  Gemma 4 on Workers AI →         │
 │  translation (both directions,   │
-│  5-turn rolling context window)  │
+│  10-line rolling context window) │
 └────────────┬─────────────────────┘
              │ 3. static build + Pi-side persistence
              ▼
@@ -233,7 +233,7 @@ Infrastructure: Nginx, Let's Encrypt TLS (DNS-01 challenge via Cloudflare plugin
 ### [Aersia VIPVGM Player — Android](https://github.com/AC-DAC/aersia-vip-player-android)
 Native Android companion app to the self-hosted web player, built as a fork of [VidyaMusic by MateusRodCosta](https://github.com/MateusRodCosta/VidyaMusic). The web player originally shipped a PWA for mobile use, but background audio proved unreliable on Android due to OS power management — a native app was the correct solution.
  
-Extended from upstream to achieve full playlist parity with the web player: XML/XSPF roster support for WAP and CPP playlists, Source playlist with source-file filtering, and Omni (concurrent fetch of all six playlists, merged and sorted A-Z). Per-playlist position memory with atomic snapshot persistence, shuffle state persistence, and Bluetooth auto-launch notification support.
+Extended from upstream to achieve full playlist parity with the web player: XML/XSPF roster support for the WAP playlist, Source playlist with source-file filtering, and Omni (concurrent fetch of the other five playlists, merged and sorted A-Z). Per-playlist position memory with atomic snapshot persistence, shuffle state persistence, and Bluetooth auto-launch notification support.
  
 CI/CD pipeline: build and unit tests on every pull request; GitHub Actions `assembleDebug` on version tag push, APK attached to GitHub Release. Actions pinned to immutable commit SHAs. Licensed AGPLv3.
  
