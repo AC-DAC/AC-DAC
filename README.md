@@ -83,7 +83,7 @@ The core problem: every common translation app stops transcribing on silence. Na
 
 Key implementation decisions:
 
-- **STT: Whisper → Azure → local Whisper.** Workers AI queueing stalled Whisper mid-call (4.5s mean, spikes to 11.6s), so Azure (1.1s) replaced it. Azure was later removed entirely: no paid speech service, call audio never leaves the Mac, and its Korean voice was rejected on all 10 lines of a blind listening test. Local whisper.cpp now runs at a 1.1s median on a 210-clip benchmark, level with Azure.
+- **STT: Whisper → Azure → local Whisper.** Workers AI queueing stalled Whisper mid-call (4.5s mean, spikes to 11.6s), so Azure (1.1s) replaced it. Azure was later removed entirely: no paid speech service, call audio never leaves the Mac, and its Korean voice was rejected on all 10 lines of a blind listening test. Local whisper.cpp now takes about 0.6–0.7s per line, faster than Azure did.
 - **Voices from EchoVoice** — fine-tuned Qwen3-TTS, pre-rendered and served from the Pi.
 - **Graded on being understood, not on accent.** The transcript is compared to the target by sound through a Korean pronunciation converter — native-model accent scores had marked word-perfect lines as mispronounced.
 - **AudioWorklet with silence-boundary VAD** replaced MediaRecorder — fixed-interval chunking cut Korean's SOV sentences mid-utterance.
